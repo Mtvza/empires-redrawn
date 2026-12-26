@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Empires Redrawn</title>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+<div id="vig"></div>
+
+<div id="hud" class="hide">
+  <div id="top">
+    <div id="me"></div>
+    <div id="date"></div>
+    <div id="speed"></div>
+    <button class="ib" id="bHome"></button>
+    <button class="ib" id="bFront"></button>
+    <button class="ib" id="bMusic"></button>
+    <button class="ib" id="bMenu">☰</button>
+  </div>
+  <div id="left"><div id="board"></div><div id="quest"></div><div id="wars" class="hide"></div></div>
+  <div id="offer" class="hide"></div>
+  <div id="bottom">
+    <button id="keyb"></button>
+    <div id="keyl"></div>
+    <div id="ratio"></div>
+    <div id="tools"></div>
+    <div id="mana"><i></i><b></b></div>
+  </div>
+</div>
+<div id="hint"></div>
+<div id="toasts"></div>
+<div id="banner"></div>
+<div id="combo"></div>
+
+<div id="menu" class="screen">
+  <h1>EMPIRES<br>REDRAWN</h1>
+  <p id="tag"></p>
+  <div class="cards">
+    <button id="mPlay" class="card"></button>
+    <button id="mGod" class="card"></button>
+  </div>
+  <div class="row"><button id="mCont" class="pill hide"></button><button id="mHow" class="pill"></button><button id="mTl" class="pill"></button><button id="mSnd" class="pill"></button><button id="mLang" class="pill"></button><button id="mCred" class="pill"></button></div>
+</div>
+<div id="pick" class="hide"></div>
+<div id="modal" class="screen hide"></div>
+<div id="cards" class="screen hide"></div>
+<div id="load">…</div>
+<script>/* a file did not arrive: try again, at most 6 times */
+function again() { const n = +(sessionStorage.cc1r || 0); if (n < 6) { sessionStorage.cc1r = n + 1; setTimeout(() => location.reload(), 400) } }
+addEventListener('load', () => { if (window.G && G.F && G.setLang) sessionStorage.removeItem('cc1r') });</script>
+<script src="assets.js" onerror="again()"></script>
+<script>/* the chosen map */
+var MAPID = 'classic'; try { const m = JSON.parse(localStorage.getItem('cc1') || '{}').map; if (A.regions.some(r => r.id === m)) MAPID = m } catch (e) { }
+document.write('<script src="maps/' + MAPID + '.js" onerror="again()"><\/script>')</script>
+<script src="game.js" onerror="again()"></script>
+<script src="extra.js" onerror="again()"></script>
+<script src="era.js" onerror="again()"></script>
+<script src="free.js" onerror="again()"></script>
+<script src="lang.js" onerror="again()"></script>
+<script src="more.js" onerror="again()"></script>
+<script src="region.js" onerror="again()"></script>
+<script src="shore.js" onerror="again()"></script>
+<script src="show.js" onerror="again()"></script>
+<script src="war.js" onerror="again()"></script>
+<script src="god.js" onerror="again()"></script>
+<script src="custom.js" onerror="again()"></script>
+<script src="info.js" onerror="again()"></script>
+<script src="rule.js" onerror="again()"></script>
+<script src="land.js" onerror="again()"></script>
+</body>
+</html>
